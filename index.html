@@ -124,6 +124,8 @@ nav a:hover {
   color: #d4b46a;
 }
 
+/* صورة واجهة المحل - نصف الحجم السابق */
+
 .hero {
   width: 100%;
   padding: 20px 5%;
@@ -131,7 +133,7 @@ nav a:hover {
 
 .hero img {
   width: 100%;
-  max-height: 430px;
+  max-height: 215px;
   object-fit: cover;
   display: block;
   border-radius: 12px;
@@ -261,7 +263,7 @@ nav a:hover {
   grid-column: 1 / -1;
 }
 
-/* صفحة تفاصيل المنتج */
+/* تفاصيل المنتج */
 
 .product-details {
   display: none;
@@ -436,17 +438,11 @@ footer {
   </nav>
 
   <div class="search-area">
-    <input
-      type="search"
-      id="productSearch"
-      placeholder="ابحث عن منتج..."
-      autocomplete="off"
-    >
+    <input type="search" id="productSearch"
+      placeholder="ابحث عن منتج..." autocomplete="off">
     <div class="search-results" id="searchResults"></div>
   </div>
 </header>
-
-<!-- الصفحة الرئيسية -->
 
 <section class="hero" id="homePage">
   <img src="images/hero.jpg.jpeg" alt="الحطاب مول">
@@ -456,7 +452,6 @@ footer {
   <h2 class="section-title">تسوق حسب القسم</h2>
 
   <div class="category-container">
-
     <div class="category-card" onclick="openCategory('electrical')">
       <img src="images/electrical.jpg" alt="الأجهزة الكهربائية">
       <h3>الأجهزة الكهربائية</h3>
@@ -466,11 +461,8 @@ footer {
       <img src="images/household.jpg" alt="الأدوات المنزلية">
       <h3>الأدوات المنزلية</h3>
     </div>
-
   </div>
 </section>
-
-<!-- قسم الأجهزة الكهربائية -->
 
 <section class="products-section" id="electricalPage" style="display:none;">
   <button class="back-button" onclick="navigateCategories()">العودة للأقسام</button>
@@ -478,22 +470,16 @@ footer {
   <div class="products" id="electricalProducts"></div>
 </section>
 
-<!-- قسم الأدوات المنزلية -->
-
 <section class="products-section" id="householdPage" style="display:none;">
   <button class="back-button" onclick="navigateCategories()">العودة للأقسام</button>
   <h2 class="section-title">الأدوات المنزلية</h2>
   <div class="products" id="householdProducts"></div>
 </section>
 
-<!-- صفحة تفاصيل المنتج -->
-
 <section class="product-details" id="productPage">
   <button class="back-button" onclick="goBack()">رجوع</button>
   <div id="productDetailsContent"></div>
 </section>
-
-<!-- صفحة السلة -->
 
 <section class="cart-panel" id="cartPage">
   <button class="back-button" onclick="goBack()">رجوع</button>
@@ -529,6 +515,27 @@ function escapeHTML(value) {
       "'": "&#039;"
     }[char];
   });
+}
+
+// تحويل رابط Google Drive إلى رابط عرض صورة
+
+function getImageUrl(url) {
+  if (!url) return "";
+
+  const value = String(url).trim();
+
+  let match = value.match(/\/file\/d\/([^/]+)/);
+
+  if (!match) {
+    match = value.match(/[?&]id=([^&]+)/);
+  }
+
+  if (match && match[1]) {
+    return "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(match[1]) + "&sz=w1000";
+  }
+
+  return value;
 }
 
 function getCategory(product) {
@@ -586,7 +593,7 @@ function renderPage(page) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// التنقل مع دعم زر الرجوع والتقدم في المتصفح
+// التنقل بين الصفحات
 
 function navigate(page) {
   const hash = page.type === "product"
@@ -685,7 +692,7 @@ function renderProducts(category) {
 
   container.innerHTML = products.map(product => `
     <div class="product-card" data-product-id="${escapeHTML(product.id)}">
-      <img src="${escapeHTML(product.image_url)}"
+      <img src="${escapeHTML(getImageUrl(product.image_url))}"
            alt="${escapeHTML(product.name)}"
            loading="lazy"
            onerror="this.style.display='none'">
@@ -717,7 +724,7 @@ function renderProducts(category) {
   });
 }
 
-// صفحة تفاصيل المنتج
+// تفاصيل المنتج
 
 function renderProductDetails(productId) {
   const product = getProductById(productId);
@@ -731,8 +738,6 @@ function renderProductDetails(productId) {
 
   const category = getCategory(product);
 
-  // إذا كان اسم المنتج يحتوي على كلمة خلاط،
-  // نظهر باقي الخلاطات أولاً.
   let similarProducts = [];
 
   if (String(product.name || "").includes("خلاط")) {
@@ -742,7 +747,6 @@ function renderProductDetails(productId) {
     );
   }
 
-  // إذا لم توجد منتجات بنفس الاسم، نعرض منتجات من نفس القسم.
   if (similarProducts.length === 0) {
     similarProducts = allProducts.filter(item =>
       String(item.id) !== String(product.id) &&
@@ -752,13 +756,11 @@ function renderProductDetails(productId) {
 
   container.innerHTML = `
     <div class="details-card">
-
       <div class="details-main">
-
         <div>
           <img
             class="details-image"
-            src="${escapeHTML(product.image_url)}"
+            src="${escapeHTML(getImageUrl(product.image_url))}"
             alt="${escapeHTML(product.name)}"
             onerror="this.style.display='none'"
           >
@@ -781,17 +783,12 @@ function renderProductDetails(productId) {
             أضف للسلة 🛒
           </button>
         </div>
-
       </div>
 
       <div class="similar-section">
-        <h2 class="details-heading">
-          منتجات مشابهة قد تعجبك
-        </h2>
-
+        <h2 class="details-heading">منتجات مشابهة قد تعجبك</h2>
         <div class="products" id="similarProducts"></div>
       </div>
-
     </div>
   `;
 
@@ -813,7 +810,7 @@ function renderSimilarProducts(products) {
 
   container.innerHTML = products.map(product => `
     <div class="product-card" data-similar-id="${escapeHTML(product.id)}">
-      <img src="${escapeHTML(product.image_url)}"
+      <img src="${escapeHTML(getImageUrl(product.image_url))}"
            alt="${escapeHTML(product.name)}"
            loading="lazy"
            onerror="this.style.display='none'">
@@ -948,7 +945,7 @@ function updateSearch(value) {
 
   resultsBox.innerHTML = results.map(product => `
     <div class="search-result" data-search-id="${escapeHTML(product.id)}">
-      <img src="${escapeHTML(product.image_url)}"
+      <img src="${escapeHTML(getImageUrl(product.image_url))}"
            alt="${escapeHTML(product.name)}"
            onerror="this.style.display='none'">
 
@@ -1024,7 +1021,8 @@ async function loadProducts() {
   }
 }
 
-// بدء الموقع على الصفحة الموجودة في الرابط
+// بدء الموقع
+
 async function startWebsite() {
   await loadProducts();
 
