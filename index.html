@@ -20,7 +20,7 @@ body {
 
 header {
   background: #29251d;
-  padding: 15px 5%;
+  padding: 12px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,24 +32,25 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .logo img {
-  width: 55px;
-  height: 55px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 
 .logo h2 {
   color: #d4b46a;
-  font-size: 22px;
+  font-size: 21px;
 }
 
 nav {
   display: flex;
-  gap: 18px;
+  gap: 15px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 nav a {
@@ -222,6 +223,23 @@ nav a:hover {
   margin: 10px 0;
 }
 
+.add-cart-button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 10px;
+  background: #a88b50;
+  color: #111;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.add-cart-button:hover {
+  background: #d4b46a;
+}
+
 .back-button {
   background: #a88b50;
   color: #111;
@@ -238,6 +256,46 @@ nav a:hover {
   color: #ccc;
   padding: 25px;
   grid-column: 1 / -1;
+}
+
+.cart-panel {
+  padding: 25px 5%;
+  min-height: 300px;
+  display: none;
+}
+
+.cart-item {
+  background: #222;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #806b3d;
+  border-radius: 8px;
+}
+
+.cart-item h3 {
+  color: #d4b46a;
+  margin-bottom: 10px;
+}
+
+.cart-item p {
+  margin: 7px 0;
+}
+
+.remove-button {
+  background: #873c32;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.cart-total {
+  color: #d4b46a;
+  font-size: 22px;
+  text-align: center;
+  margin: 20px;
 }
 
 footer {
@@ -299,7 +357,10 @@ footer {
 
   <nav>
     <a href="#" onclick="goHome(); return false;">الرئيسية</a>
-    <a href="#categories">الأقسام</a>
+    <a href="#categories" onclick="goHome(); return false;">الأقسام</a>
+    <a href="#" onclick="showCart(); return false;">
+      🛒 السلة (<span id="cartCount">0</span>)
+    </a>
   </nav>
 
   <div class="search-area">
@@ -349,16 +410,25 @@ footer {
   <div class="products" id="householdProducts"></div>
 </section>
 
+<section class="cart-panel" id="cartPanel">
+  <button class="back-button" onclick="closeCart()">العودة للموقع</button>
+  <h2 class="section-title">سلة المشتريات 🛒</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal" class="cart-total"></h3>
+</section>
+
 <footer>
   <p>ELHATTAB MALL - الحطاب مول</p>
   <p>جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-// ضع هنا رابط Google Apps Script الحالي كما هو وينتهي بـ /exec
+
+// ضع رابط Google Apps Script القديم هنا كما هو وينتهي بـ /exec
 const API_URL = "https://script.google.com/macros/s/AKfycbywXkLNu_ivIbs2j54VbJvED_LFFNmioHOg_VmBw6yqYWOzkcQVud7newnnfDbv7BtOHQ/exec";
 
 let allProducts = [];
+let cart = [];
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function(char) {
@@ -379,18 +449,22 @@ function getCategory(product) {
     return "electrical";
   }
 
-  if (category.includes("منزل") || category.includes("أدوات")) {
-    return "household";
-  }
-
   return "household";
 }
 
-function goHome() {
+function hideAllSections() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("categories").style.display = "none";
   document.getElementById("electrical").style.display = "none";
   document.getElementById("household").style.display = "none";
-  document.getElementById("categories").style.display = "block";
+  document.getElementById("cartPanel").style.display = "none";
+}
+
+function goHome() {
+  hideAllSections();
+
   document.getElementById("home").style.display = "block";
+  document.getElementById("categories").style.display = "block";
 
   document.getElementById("searchResults").style.display = "none";
   document.getElementById("productSearch").value = "";
@@ -399,14 +473,9 @@ function goHome() {
 }
 
 function showCategory(category, selectedProductId = null) {
-  document.getElementById("categories").style.display = "none";
-  document.getElementById("home").style.display = "none";
+  hideAllSections();
 
-  document.getElementById("electrical").style.display =
-    category === "electrical" ? "block" : "none";
-
-  document.getElementById("household").style.display =
-    category === "household" ? "block" : "none";
+  document.getElementById(category).style.display = "block";
 
   document.getElementById("searchResults").style.display = "none";
 
@@ -442,23 +511,131 @@ function renderProducts(category, selectedProductId = null) {
     const price = escapeHTML(product.price);
     const description = escapeHTML(product.description);
     const image = escapeHTML(product.image_url);
+    const productId = escapeHTML(product.id);
 
     return `
       <div class="product-card">
         <img src="${image}" alt="${name}" loading="lazy"
              onerror="this.style.display='none'">
+
         <h3>${name}</h3>
+
         <p class="product-price">${price} جنيه</p>
+
         <p class="product-description">${description}</p>
+
+        <button class="add-cart-button"
+          onclick="addToCart('${productId}')">
+          أضف للسلة 🛒
+        </button>
       </div>
     `;
   }).join("");
 }
 
+function addToCart(productId) {
+  const product = allProducts.find(item =>
+    String(item.id) === String(productId)
+  );
+
+  if (!product) {
+    alert("لم نتمكن من العثور على المنتج.");
+    return;
+  }
+
+  const existing = cart.find(item =>
+    String(item.id) === String(productId)
+  );
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  updateCartCount();
+
+  alert("تمت إضافة " + product.name + " إلى السلة بنجاح");
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) =>
+    sum + item.quantity, 0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+}
+
+function showCart() {
+  hideAllSections();
+
+  document.getElementById("cartPanel").style.display = "block";
+  document.getElementById("searchResults").style.display = "none";
+
+  renderCart();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeCart() {
+  goHome();
+}
+
+function getNumericPrice(price) {
+  const cleaned = String(price || "")
+    .replace(/[^\d.]/g, "");
+
+  return Number(cleaned) || 0;
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  if (cart.length === 0) {
+    container.innerHTML =
+      '<p class="empty-message">السلة فارغة حاليًا.</p>';
+
+    totalElement.textContent = "";
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <h3>${escapeHTML(item.name)}</h3>
+      <p>الكمية: ${item.quantity}</p>
+      <p>السعر: ${escapeHTML(item.price)} جنيه</p>
+
+      <button class="remove-button"
+        onclick="removeFromCart('${escapeHTML(item.id)}')">
+        حذف المنتج
+      </button>
+    </div>
+  `).join("");
+
+  const total = cart.reduce((sum, item) =>
+    sum + getNumericPrice(item.price) * item.quantity, 0
+  );
+
+  totalElement.textContent = "الإجمالي: " + total + " جنيه";
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item =>
+    String(item.id) !== String(productId)
+  );
+
+  updateCartCount();
+  renderCart();
+}
+
 async function loadProducts() {
   try {
     if (API_URL === "PASTE_YOUR_EXISTING_EXEC_URL_HERE") {
-      console.error("يجب وضع رابط Google Apps Script في API_URL");
+      console.error("ضع رابط Google Apps Script في API_URL");
       return;
     }
 
@@ -477,8 +654,9 @@ async function loadProducts() {
     renderProducts("electrical");
     renderProducts("household");
 
-    // تحديث نتائج البحث إذا كان المستخدم يكتب
-    const searchValue = document.getElementById("productSearch").value.trim();
+    const searchValue =
+      document.getElementById("productSearch").value.trim();
+
     if (searchValue) {
       updateSearch(searchValue);
     }
@@ -518,6 +696,7 @@ function updateSearch(value) {
       <img src="${escapeHTML(product.image_url)}"
            alt="${escapeHTML(product.name)}"
            onerror="this.style.display='none'">
+
       <div class="search-result-info">
         <strong>${escapeHTML(product.name)}</strong>
         <span>${escapeHTML(product.price)} جنيه</span>
@@ -528,6 +707,7 @@ function updateSearch(value) {
   resultsBox.querySelectorAll(".search-result").forEach((item, index) => {
     item.addEventListener("click", () => {
       const product = results[index];
+
       showCategory(getCategory(product), product.id);
     });
   });
@@ -550,6 +730,7 @@ loadProducts();
 
 // تحديث تلقائي كل دقيقة
 setInterval(loadProducts, 60000);
+
 </script>
 
 </body>
