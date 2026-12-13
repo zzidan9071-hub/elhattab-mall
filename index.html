@@ -20,7 +20,7 @@ body {
 
 header {
   background: #29251d;
-  padding: 12px 5%;
+  padding: 10px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,14 +36,14 @@ header {
 }
 
 .logo img {
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   object-fit: contain;
 }
 
 .logo h2 {
   color: #d4b46a;
-  font-size: 21px;
+  font-size: 19px;
 }
 
 nav {
@@ -57,6 +57,7 @@ nav a {
   color: white;
   text-decoration: none;
   font-size: 15px;
+  cursor: pointer;
 }
 
 nav a:hover {
@@ -65,13 +66,13 @@ nav a:hover {
 
 .search-area {
   position: relative;
-  width: 280px;
+  width: 260px;
   max-width: 100%;
 }
 
 .search-area input {
   width: 100%;
-  padding: 12px;
+  padding: 11px;
   border: 1px solid #a88b50;
   border-radius: 8px;
   outline: none;
@@ -119,10 +120,6 @@ nav a:hover {
   gap: 6px;
 }
 
-.search-result-info strong {
-  color: white;
-}
-
 .search-result-info span {
   color: #d4b46a;
 }
@@ -132,7 +129,7 @@ nav a:hover {
   padding: 20px 5%;
 }
 
-.hero-picture img {
+.hero img {
   width: 100%;
   max-height: 430px;
   object-fit: cover;
@@ -140,7 +137,10 @@ nav a:hover {
   border-radius: 12px;
 }
 
-.categories {
+.categories,
+.products-section,
+.product-details,
+.cart-panel {
   padding: 20px 5%;
 }
 
@@ -178,11 +178,6 @@ nav a:hover {
   padding: 15px;
 }
 
-.products-section {
-  padding: 20px 5%;
-  display: none;
-}
-
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -195,6 +190,13 @@ nav a:hover {
   border-radius: 10px;
   padding: 12px;
   text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.product-card:hover {
+  border-color: #d4b46a;
+  transform: translateY(-3px);
 }
 
 .product-card img {
@@ -220,6 +222,7 @@ nav a:hover {
 .product-description {
   color: #ccc;
   font-size: 14px;
+  line-height: 1.7;
   margin: 10px 0;
 }
 
@@ -258,9 +261,66 @@ nav a:hover {
   grid-column: 1 / -1;
 }
 
+/* صفحة تفاصيل المنتج */
+
+.product-details {
+  display: none;
+}
+
+.details-card {
+  max-width: 1000px;
+  margin: auto;
+  background: #202020;
+  border: 1px solid #806b3d;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.details-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.details-image {
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+}
+
+.details-info h1 {
+  color: #d4b46a;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.details-info .product-price {
+  font-size: 25px;
+}
+
+.details-description {
+  color: #eee;
+  font-size: 16px;
+  line-height: 2;
+  margin-top: 20px;
+  white-space: pre-wrap;
+}
+
+.details-heading {
+  color: #d4b46a;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.similar-section {
+  margin-top: 30px;
+}
+
 .cart-panel {
-  padding: 25px 5%;
-  min-height: 300px;
   display: none;
 }
 
@@ -306,7 +366,7 @@ footer {
   margin-top: 40px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   header {
     justify-content: center;
   }
@@ -343,6 +403,18 @@ footer {
   .product-price {
     font-size: 17px;
   }
+
+  .details-main {
+    grid-template-columns: 1fr;
+  }
+
+  .details-image {
+    height: 260px;
+  }
+
+  .details-info h1 {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
@@ -356,9 +428,9 @@ footer {
   </div>
 
   <nav>
-    <a href="#" onclick="goHome(); return false;">الرئيسية</a>
-    <a href="#categories" onclick="goHome(); return false;">الأقسام</a>
-    <a href="#" onclick="showCart(); return false;">
+    <a href="#home" onclick="navigateHome(); return false;">الرئيسية</a>
+    <a href="#categories" onclick="navigateCategories(); return false;">الأقسام</a>
+    <a href="#cart" onclick="navigateCart(); return false;">
       🛒 السلة (<span id="cartCount">0</span>)
     </a>
   </nav>
@@ -374,23 +446,23 @@ footer {
   </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-picture">
-    <img src="images/hero.jpg.jpeg" alt="الحطاب مول">
-  </div>
+<!-- الصفحة الرئيسية -->
+
+<section class="hero" id="homePage">
+  <img src="images/hero.jpg.jpeg" alt="الحطاب مول">
 </section>
 
-<section class="categories" id="categories">
+<section class="categories" id="categoriesPage">
   <h2 class="section-title">تسوق حسب القسم</h2>
 
   <div class="category-container">
 
-    <div class="category-card" onclick="showCategory('electrical')">
+    <div class="category-card" onclick="openCategory('electrical')">
       <img src="images/electrical.jpg" alt="الأجهزة الكهربائية">
       <h3>الأجهزة الكهربائية</h3>
     </div>
 
-    <div class="category-card" onclick="showCategory('household')">
+    <div class="category-card" onclick="openCategory('household')">
       <img src="images/household.jpg" alt="الأدوات المنزلية">
       <h3>الأدوات المنزلية</h3>
     </div>
@@ -398,20 +470,33 @@ footer {
   </div>
 </section>
 
-<section class="products-section" id="electrical">
-  <button class="back-button" onclick="goHome()">العودة للأقسام</button>
+<!-- قسم الأجهزة الكهربائية -->
+
+<section class="products-section" id="electricalPage" style="display:none;">
+  <button class="back-button" onclick="navigateCategories()">العودة للأقسام</button>
   <h2 class="section-title">الأجهزة الكهربائية</h2>
   <div class="products" id="electricalProducts"></div>
 </section>
 
-<section class="products-section" id="household">
-  <button class="back-button" onclick="goHome()">العودة للأقسام</button>
+<!-- قسم الأدوات المنزلية -->
+
+<section class="products-section" id="householdPage" style="display:none;">
+  <button class="back-button" onclick="navigateCategories()">العودة للأقسام</button>
   <h2 class="section-title">الأدوات المنزلية</h2>
   <div class="products" id="householdProducts"></div>
 </section>
 
-<section class="cart-panel" id="cartPanel">
-  <button class="back-button" onclick="closeCart()">العودة للموقع</button>
+<!-- صفحة تفاصيل المنتج -->
+
+<section class="product-details" id="productPage">
+  <button class="back-button" onclick="goBack()">رجوع</button>
+  <div id="productDetailsContent"></div>
+</section>
+
+<!-- صفحة السلة -->
+
+<section class="cart-panel" id="cartPage">
+  <button class="back-button" onclick="goBack()">رجوع</button>
   <h2 class="section-title">سلة المشتريات 🛒</h2>
   <div id="cartItems"></div>
   <h3 id="cartTotal" class="cart-total"></h3>
@@ -424,11 +509,15 @@ footer {
 
 <script>
 
-// ضع رابط Google Apps Script القديم هنا كما هو وينتهي بـ /exec
+// ضع رابط Google Apps Script الحقيقي القديم هنا كما هو وينتهي بـ /exec
 const API_URL = "https://script.google.com/macros/s/AKfycbywXkLNu_ivIbs2j54VbJvED_LFFNmioHOg_VmBw6yqYWOzkcQVud7newnnfDbv7BtOHQ/exec";
 
 let allProducts = [];
 let cart = [];
+
+let currentPage = {
+  type: "home"
+};
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, function(char) {
@@ -452,53 +541,141 @@ function getCategory(product) {
   return "household";
 }
 
-function hideAllSections() {
-  document.getElementById("home").style.display = "none";
-  document.getElementById("categories").style.display = "none";
-  document.getElementById("electrical").style.display = "none";
-  document.getElementById("household").style.display = "none";
-  document.getElementById("cartPanel").style.display = "none";
+function getProductById(id) {
+  return allProducts.find(product =>
+    String(product.id) === String(id)
+  );
 }
 
-function goHome() {
-  hideAllSections();
+function hideAllPages() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoriesPage").style.display = "none";
+  document.getElementById("electricalPage").style.display = "none";
+  document.getElementById("householdPage").style.display = "none";
+  document.getElementById("productPage").style.display = "none";
+  document.getElementById("cartPage").style.display = "none";
+}
 
-  document.getElementById("home").style.display = "block";
-  document.getElementById("categories").style.display = "block";
+function renderPage(page) {
+  currentPage = page;
+  hideAllPages();
 
   document.getElementById("searchResults").style.display = "none";
-  document.getElementById("productSearch").value = "";
+
+  if (page.type === "home") {
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("categoriesPage").style.display = "block";
+  }
+
+  if (page.type === "category") {
+    const pageId = page.category + "Page";
+    document.getElementById(pageId).style.display = "block";
+    renderProducts(page.category);
+  }
+
+  if (page.type === "product") {
+    document.getElementById("productPage").style.display = "block";
+    renderProductDetails(page.productId);
+  }
+
+  if (page.type === "cart") {
+    document.getElementById("cartPage").style.display = "block";
+    renderCart();
+  }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function showCategory(category, selectedProductId = null) {
-  hideAllSections();
+// التنقل مع دعم زر الرجوع والتقدم في المتصفح
 
-  document.getElementById(category).style.display = "block";
+function navigate(page) {
+  const hash = page.type === "product"
+    ? "#product/" + encodeURIComponent(page.productId)
+    : page.type === "category"
+      ? "#category/" + page.category
+      : page.type === "cart"
+        ? "#cart"
+        : "#home";
 
-  document.getElementById("searchResults").style.display = "none";
-
-  renderProducts(category, selectedProductId);
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.pushState(page, "", hash);
+  renderPage(page);
 }
 
-function renderProducts(category, selectedProductId = null) {
+function goBack() {
+  if (history.state) {
+    history.back();
+  } else {
+    navigateHome();
+  }
+}
+
+function navigateHome() {
+  navigate({ type: "home" });
+}
+
+function navigateCategories() {
+  navigate({ type: "home" });
+}
+
+function navigateCart() {
+  navigate({ type: "cart" });
+}
+
+function openCategory(category) {
+  navigate({
+    type: "category",
+    category: category
+  });
+}
+
+function openProduct(productId) {
+  navigate({
+    type: "product",
+    productId: String(productId)
+  });
+}
+
+function readPageFromURL() {
+  const hash = window.location.hash;
+
+  if (hash.startsWith("#product/")) {
+    return {
+      type: "product",
+      productId: decodeURIComponent(hash.substring(9))
+    };
+  }
+
+  if (hash === "#cart") {
+    return { type: "cart" };
+  }
+
+  if (hash === "#category/electrical") {
+    return { type: "category", category: "electrical" };
+  }
+
+  if (hash === "#category/household") {
+    return { type: "category", category: "household" };
+  }
+
+  return { type: "home" };
+}
+
+window.addEventListener("popstate", function(event) {
+  const page = event.state || readPageFromURL();
+  renderPage(page);
+});
+
+// عرض المنتجات في الأقسام
+
+function renderProducts(category) {
   const containerId =
     category === "electrical" ? "electricalProducts" : "householdProducts";
 
   const container = document.getElementById(containerId);
 
-  let products = allProducts.filter(product =>
+  const products = allProducts.filter(product =>
     getCategory(product) === category
   );
-
-  if (selectedProductId !== null) {
-    products = products.filter(product =>
-      String(product.id) === String(selectedProductId)
-    );
-  }
 
   if (products.length === 0) {
     container.innerHTML =
@@ -506,37 +683,160 @@ function renderProducts(category, selectedProductId = null) {
     return;
   }
 
-  container.innerHTML = products.map(product => {
-    const name = escapeHTML(product.name);
-    const price = escapeHTML(product.price);
-    const description = escapeHTML(product.description);
-    const image = escapeHTML(product.image_url);
-    const productId = escapeHTML(product.id);
+  container.innerHTML = products.map(product => `
+    <div class="product-card" data-product-id="${escapeHTML(product.id)}">
+      <img src="${escapeHTML(product.image_url)}"
+           alt="${escapeHTML(product.name)}"
+           loading="lazy"
+           onerror="this.style.display='none'">
 
-    return `
-      <div class="product-card">
-        <img src="${image}" alt="${name}" loading="lazy"
-             onerror="this.style.display='none'">
+      <h3>${escapeHTML(product.name)}</h3>
 
-        <h3>${name}</h3>
+      <p class="product-price">
+        ${escapeHTML(product.price)} جنيه
+      </p>
 
-        <p class="product-price">${price} جنيه</p>
+      <button class="add-cart-button" data-add-id="${escapeHTML(product.id)}">
+        أضف للسلة 🛒
+      </button>
+    </div>
+  `).join("");
 
-        <p class="product-description">${description}</p>
+  container.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", function(event) {
+      if (event.target.closest("[data-add-id]")) return;
+      openProduct(card.dataset.productId);
+    });
+  });
 
-        <button class="add-cart-button"
-          onclick="addToCart('${productId}')">
-          أضف للسلة 🛒
-        </button>
-      </div>
-    `;
-  }).join("");
+  container.querySelectorAll("[data-add-id]").forEach(button => {
+    button.addEventListener("click", function(event) {
+      event.stopPropagation();
+      addToCart(button.dataset.addId);
+    });
+  });
 }
 
+// صفحة تفاصيل المنتج
+
+function renderProductDetails(productId) {
+  const product = getProductById(productId);
+  const container = document.getElementById("productDetailsContent");
+
+  if (!product) {
+    container.innerHTML =
+      '<p class="empty-message">المنتج غير موجود. ارجع للقسم وحاول مرة أخرى.</p>';
+    return;
+  }
+
+  const category = getCategory(product);
+
+  // إذا كان اسم المنتج يحتوي على كلمة خلاط،
+  // نظهر باقي الخلاطات أولاً.
+  let similarProducts = [];
+
+  if (String(product.name || "").includes("خلاط")) {
+    similarProducts = allProducts.filter(item =>
+      String(item.id) !== String(product.id) &&
+      String(item.name || "").includes("خلاط")
+    );
+  }
+
+  // إذا لم توجد منتجات بنفس الاسم، نعرض منتجات من نفس القسم.
+  if (similarProducts.length === 0) {
+    similarProducts = allProducts.filter(item =>
+      String(item.id) !== String(product.id) &&
+      getCategory(item) === category
+    );
+  }
+
+  container.innerHTML = `
+    <div class="details-card">
+
+      <div class="details-main">
+
+        <div>
+          <img
+            class="details-image"
+            src="${escapeHTML(product.image_url)}"
+            alt="${escapeHTML(product.name)}"
+            onerror="this.style.display='none'"
+          >
+        </div>
+
+        <div class="details-info">
+          <h1>${escapeHTML(product.name)}</h1>
+
+          <p class="product-price">
+            ${escapeHTML(product.price)} جنيه
+          </p>
+
+          <h3 class="details-heading">وصف المنتج</h3>
+
+          <p class="details-description">
+            ${escapeHTML(product.description || "لا يوجد وصف متاح لهذا المنتج حاليًا.")}
+          </p>
+
+          <button class="add-cart-button" id="detailsAddButton">
+            أضف للسلة 🛒
+          </button>
+        </div>
+
+      </div>
+
+      <div class="similar-section">
+        <h2 class="details-heading">
+          منتجات مشابهة قد تعجبك
+        </h2>
+
+        <div class="products" id="similarProducts"></div>
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById("detailsAddButton").addEventListener("click", function() {
+    addToCart(product.id);
+  });
+
+  renderSimilarProducts(similarProducts);
+}
+
+function renderSimilarProducts(products) {
+  const container = document.getElementById("similarProducts");
+
+  if (!products || products.length === 0) {
+    container.innerHTML =
+      '<p class="empty-message">لا توجد منتجات مشابهة حاليًا.</p>';
+    return;
+  }
+
+  container.innerHTML = products.map(product => `
+    <div class="product-card" data-similar-id="${escapeHTML(product.id)}">
+      <img src="${escapeHTML(product.image_url)}"
+           alt="${escapeHTML(product.name)}"
+           loading="lazy"
+           onerror="this.style.display='none'">
+
+      <h3>${escapeHTML(product.name)}</h3>
+
+      <p class="product-price">
+        ${escapeHTML(product.price)} جنيه
+      </p>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-similar-id]").forEach(card => {
+    card.addEventListener("click", function() {
+      openProduct(card.dataset.similarId);
+    });
+  });
+}
+
+// السلة
+
 function addToCart(productId) {
-  const product = allProducts.find(item =>
-    String(item.id) === String(productId)
-  );
+  const product = getProductById(productId);
 
   if (!product) {
     alert("لم نتمكن من العثور على المنتج.");
@@ -557,7 +857,6 @@ function addToCart(productId) {
   }
 
   updateCartCount();
-
   alert("تمت إضافة " + product.name + " إلى السلة بنجاح");
 }
 
@@ -569,25 +868,8 @@ function updateCartCount() {
   document.getElementById("cartCount").textContent = count;
 }
 
-function showCart() {
-  hideAllSections();
-
-  document.getElementById("cartPanel").style.display = "block";
-  document.getElementById("searchResults").style.display = "none";
-
-  renderCart();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function closeCart() {
-  goHome();
-}
-
 function getNumericPrice(price) {
-  const cleaned = String(price || "")
-    .replace(/[^\d.]/g, "");
-
+  const cleaned = String(price || "").replace(/[^\d.]/g, "");
   return Number(cleaned) || 0;
 }
 
@@ -609,8 +891,7 @@ function renderCart() {
       <p>الكمية: ${item.quantity}</p>
       <p>السعر: ${escapeHTML(item.price)} جنيه</p>
 
-      <button class="remove-button"
-        onclick="removeFromCart('${escapeHTML(item.id)}')">
+      <button class="remove-button" data-remove-id="${escapeHTML(item.id)}">
         حذف المنتج
       </button>
     </div>
@@ -621,6 +902,12 @@ function renderCart() {
   );
 
   totalElement.textContent = "الإجمالي: " + total + " جنيه";
+
+  container.querySelectorAll("[data-remove-id]").forEach(button => {
+    button.addEventListener("click", function() {
+      removeFromCart(button.dataset.removeId);
+    });
+  });
 }
 
 function removeFromCart(productId) {
@@ -632,39 +919,7 @@ function removeFromCart(productId) {
   renderCart();
 }
 
-async function loadProducts() {
-  try {
-    if (API_URL === "PASTE_YOUR_EXISTING_EXEC_URL_HERE") {
-      console.error("ضع رابط Google Apps Script في API_URL");
-      return;
-    }
-
-    const response = await fetch(API_URL);
-
-    if (!response.ok) {
-      throw new Error("فشل الاتصال بمصدر المنتجات");
-    }
-
-    const result = await response.json();
-
-    allProducts = Array.isArray(result)
-      ? result
-      : (result.data || result.products || []);
-
-    renderProducts("electrical");
-    renderProducts("household");
-
-    const searchValue =
-      document.getElementById("productSearch").value.trim();
-
-    if (searchValue) {
-      updateSearch(searchValue);
-    }
-
-  } catch (error) {
-    console.error("حدث خطأ أثناء تحميل المنتجات:", error);
-  }
-}
+// البحث
 
 function updateSearch(value) {
   const resultsBox = document.getElementById("searchResults");
@@ -691,8 +946,8 @@ function updateSearch(value) {
     return;
   }
 
-  resultsBox.innerHTML = results.map((product, index) => `
-    <div class="search-result" data-index="${index}">
+  resultsBox.innerHTML = results.map(product => `
+    <div class="search-result" data-search-id="${escapeHTML(product.id)}">
       <img src="${escapeHTML(product.image_url)}"
            alt="${escapeHTML(product.name)}"
            onerror="this.style.display='none'">
@@ -704,11 +959,10 @@ function updateSearch(value) {
     </div>
   `).join("");
 
-  resultsBox.querySelectorAll(".search-result").forEach((item, index) => {
-    item.addEventListener("click", () => {
-      const product = results[index];
-
-      showCategory(getCategory(product), product.id);
+  resultsBox.querySelectorAll("[data-search-id]").forEach(item => {
+    item.addEventListener("click", function() {
+      openProduct(item.dataset.searchId);
+      document.getElementById("productSearch").value = "";
     });
   });
 }
@@ -725,10 +979,67 @@ document.addEventListener("click", function(event) {
   }
 });
 
-// تحميل المنتجات عند فتح الموقع
-loadProducts();
+// تحميل المنتجات من Google Sheets
 
-// تحديث تلقائي كل دقيقة
+async function loadProducts() {
+  try {
+    if (API_URL === "PASTE_YOUR_EXISTING_EXEC_URL_HERE") {
+      console.error("ضع رابط Google Apps Script الحقيقي في API_URL");
+      return;
+    }
+
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("فشل الاتصال بمصدر المنتجات");
+    }
+
+    const result = await response.json();
+
+    allProducts = Array.isArray(result)
+      ? result
+      : (result.data || result.products || []);
+
+    if (currentPage.type === "category") {
+      renderProducts(currentPage.category);
+    }
+
+    if (currentPage.type === "product") {
+      renderProductDetails(currentPage.productId);
+    }
+
+    if (currentPage.type === "cart") {
+      renderCart();
+    }
+
+    const searchValue =
+      document.getElementById("productSearch").value.trim();
+
+    if (searchValue) {
+      updateSearch(searchValue);
+    }
+
+  } catch (error) {
+    console.error("حدث خطأ أثناء تحميل المنتجات:", error);
+  }
+}
+
+// بدء الموقع على الصفحة الموجودة في الرابط
+async function startWebsite() {
+  await loadProducts();
+
+  const page = history.state || readPageFromURL();
+
+  if (!history.state) {
+    history.replaceState(page, "", window.location.href);
+  }
+
+  renderPage(page);
+}
+
+startWebsite();
+
+// تحديث المنتجات كل دقيقة
 setInterval(loadProducts, 60000);
 
 </script>
