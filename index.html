@@ -12,378 +12,278 @@
   padding: 0;
 }
 
-:root {
-  --gold: #c6a15b;
-  --light-gold: #e5cf9b;
-  --cream: #f2ead8;
-  --black: #111;
-  --card: #1c1c1c;
-}
-
-html { scroll-behavior: smooth; }
-
 body {
-  font-family: Arial, sans-serif;
-  background: var(--black);
+  background: #111;
   color: white;
+  font-family: Arial, sans-serif;
 }
 
-.navbar {
-  background: var(--cream);
-  color: #111;
-  min-height: 95px;
-  padding: 12px 5%;
+header {
+  background: #29251d;
+  padding: 15px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
+  gap: 15px;
   flex-wrap: wrap;
+  border-bottom: 1px solid #8b713b;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .logo img {
-  width: 220px;
-  height: 75px;
+  width: 55px;
+  height: 55px;
   object-fit: contain;
-  display: block;
 }
 
-.search {
-  flex: 1;
-  max-width: 530px;
+.logo h2 {
+  color: #d4b46a;
+  font-size: 22px;
 }
 
-.search input {
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover {
+  color: #d4b46a;
+}
+
+.search-area {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+}
+
+.search-area input {
   width: 100%;
-  padding: 15px 20px;
-  border: 2px solid var(--gold);
-  border-radius: 30px;
-  background: linear-gradient(135deg, #ead9ad, #d5b979);
-  color: #222;
-  font-size: 16px;
+  padding: 12px;
+  border: 1px solid #a88b50;
+  border-radius: 8px;
   outline: none;
+  font-size: 15px;
 }
 
-.search input::placeholder { color: #51452e; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 100%;
+  max-height: 350px;
+  overflow-y: auto;
+  background: #222;
+  border: 1px solid #a88b50;
+  border-radius: 8px;
+  z-index: 1000;
+}
 
-.nav-links {
+.search-result {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.nav-links a,
-.menu summary {
-  color: var(--cream);
-  background: #151515;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  padding: 14px 22px;
-  text-decoration: none;
-  font-weight: bold;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #444;
   cursor: pointer;
 }
 
-.menu { position: relative; }
-.menu summary { list-style: none; }
-
-.menu-content {
-  position: absolute;
-  top: 55px;
-  right: 0;
-  width: 210px;
-  background: #171717;
-  border: 1px solid var(--gold);
-  border-radius: 10px;
-  z-index: 10;
-  overflow: hidden;
+.search-result:hover {
+  background: #393225;
 }
 
-.menu-content a {
-  display: block;
-  border: none;
-  border-radius: 0;
-  padding: 14px;
+.search-result img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: white;
+  border-radius: 5px;
+}
+
+.search-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-result-info strong {
+  color: white;
+}
+
+.search-result-info span {
+  color: #d4b46a;
 }
 
 .hero {
-  min-height: 300px;
-  padding: 25px 4%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #080808;
-  border-bottom: 2px solid var(--gold);
-}
-
-.hero-picture {
   width: 100%;
-  max-width: 1200px;
-  height: 390px;
-  overflow: hidden;
-  border: 2px solid var(--gold);
-  border-radius: 15px;
-  background: #080808;
+  padding: 20px 5%;
 }
 
 .hero-picture img {
   width: 100%;
-  height: 100%;
+  max-height: 430px;
+  object-fit: cover;
   display: block;
-  object-fit: contain;
+  border-radius: 12px;
+}
+
+.categories {
+  padding: 20px 5%;
 }
 
 .section-title {
   text-align: center;
-  color: var(--light-gold);
-  font-size: 30px;
-  margin: 35px 0 20px;
+  color: #d4b46a;
+  margin: 20px 0;
+  font-size: 25px;
 }
 
-.categories {
+.category-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  padding: 20px 4%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .category-card {
-  min-height: 250px;
-  border: 3px solid var(--gold);
-  border-radius: 22px;
-  overflow: hidden;
-  position: relative;
-  background: #24201a;
-  text-decoration: none;
-  color: white;
-  display: block;
   cursor: pointer;
+  background: #222;
+  border: 1px solid #8b713b;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
 }
 
 .category-card img {
   width: 100%;
-  height: 250px;
+  height: 220px;
   object-fit: cover;
   display: block;
-  transition: .3s;
 }
 
-.category-card:hover img { transform: scale(1.03); }
-
-.category-card h2 {
-  position: absolute;
-  top: 12px;
-  right: 50%;
-  transform: translateX(50%);
-  white-space: nowrap;
-  background: linear-gradient(135deg, #e8d4a1, #c5a15c);
-  color: #17130b;
-  padding: 13px 22px;
-  border-radius: 30px;
-  font-size: 21px;
+.category-card h3 {
+  color: #d4b46a;
+  padding: 15px;
 }
 
 .products-section {
-  padding: 35px 4%;
-  scroll-margin-top: 20px;
-  border-top: 1px solid #3b3324;
+  padding: 20px 5%;
+  display: none;
 }
 
-.products-section h2 {
-  color: var(--light-gold);
-  text-align: center;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.section-description {
-  text-align: center;
-  color: #bbb;
-  margin-bottom: 25px;
-  line-height: 1.7;
-}
-
-.products-grid {
+.products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 20px;
 }
 
-.empty-message {
-  background: var(--card);
-  border: 1px dashed var(--gold);
-  border-radius: 12px;
-  color: #d6c49d;
-  text-align: center;
-  padding: 35px 15px;
-  grid-column: 1 / -1;
-  line-height: 1.8;
-}
-
 .product-card {
-  background: var(--card);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 15px;
+  background: #222;
+  border: 1px solid #806b3d;
+  border-radius: 10px;
+  padding: 12px;
   text-align: center;
-  overflow: hidden;
 }
 
 .product-card img {
   width: 100%;
-  height: 190px;
+  height: 170px;
   object-fit: contain;
-  background: #fff;
-  border-radius: 8px;
+  background: white;
+  border-radius: 7px;
 }
 
 .product-card h3 {
-  font-size: 19px;
-  margin: 14px 0 8px;
+  margin: 12px 0;
+  color: white;
 }
 
-.product-card .price {
-  color: var(--light-gold);
+.product-price {
+  color: #d4b46a;
   font-size: 21px;
   font-weight: bold;
   margin: 10px 0;
 }
 
-.product-card .description {
+.product-description {
   color: #ccc;
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-size: 14px;
+  margin: 10px 0;
 }
 
 .back-button {
-  display: block;
-  margin: 0 auto 25px;
-  padding: 13px 28px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  background: #171717;
-  color: var(--light-gold);
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.back-button:hover {
-  background: var(--gold);
+  background: #a88b50;
   color: #111;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 15px;
 }
 
-.hidden { display: none !important; }
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 2px solid var(--gold);
-  border-bottom: 2px solid var(--gold);
-  margin-top: 30px;
-  padding: 25px 3%;
-  background: #090909;
+.empty-message {
   text-align: center;
-}
-
-.feature {
-  padding: 15px;
-  border-left: 1px solid var(--gold);
-}
-
-.feature:last-child { border-left: none; }
-
-.feature .symbol {
-  font-size: 35px;
-  color: var(--light-gold);
-}
-
-.feature h3 {
-  color: var(--light-gold);
-  margin: 10px 0;
-  font-size: 22px;
-}
-
-.feature p { color: #ddd; }
-
-.customer-service {
-  text-align: center;
-  padding: 35px 15px;
-  background: #1b1b1b;
-}
-
-.customer-service h2 {
-  color: var(--light-gold);
-  margin-bottom: 12px;
+  color: #ccc;
+  padding: 25px;
+  grid-column: 1 / -1;
 }
 
 footer {
+  background: #29251d;
+  color: #d4b46a;
   text-align: center;
-  padding: 18px;
-  color: #aaa;
-  border-top: 1px solid #444;
+  padding: 20px;
+  margin-top: 40px;
 }
 
-@media (max-width: 700px) {
-  .navbar {
+@media (max-width: 600px) {
+  header {
     justify-content: center;
-    gap: 12px;
   }
 
-  .logo img { width: 170px; }
-
-  .search { flex-basis: 100%; }
-
-  .hero {
-    min-height: auto;
-    padding: 12px;
+  nav {
+    justify-content: center;
   }
 
-  .hero-picture {
-    height: 220px;
+  .search-area {
+    width: 100%;
   }
 
-  .categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .category-card {
-    min-height: 145px;
-    border-width: 2px;
-    border-radius: 13px;
+  .category-container {
+    grid-template-columns: 1fr;
   }
 
   .category-card img {
-    height: 145px;
+    height: 190px;
   }
 
-  .category-card h2 {
-    font-size: 13px;
-    padding: 9px 10px;
-    white-space: normal;
-    text-align: center;
-    width: 90%;
-  }
-
-  .products-grid {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .product-card { padding: 9px; }
+  .product-card img {
+    height: 130px;
+  }
 
-  .product-card img { height: 135px; }
+  .product-card h3 {
+    font-size: 15px;
+  }
 
-  .product-card h3 { font-size: 16px; }
-
-  .product-card .price { font-size: 18px; }
-
-  .features { grid-template-columns: 1fr; }
-
-  .feature {
-    border-left: none;
-    border-bottom: 1px solid var(--gold);
+  .product-price {
+    font-size: 17px;
   }
 }
 </style>
@@ -391,311 +291,265 @@ footer {
 
 <body>
 
-<header class="navbar">
+<header>
   <div class="logo">
-    <img src="images/logo.png" alt="الحطاب مول">
+    <img src="images/logo.png" alt="شعار الحطاب مول">
+    <h2>الحطاب مول</h2>
   </div>
 
-  <div class="search">
-    <input type="search" id="productSearch" placeholder="ابحث عن منتج...">
-  </div>
-
-  <nav class="nav-links">
-    <a href="#home" id="homeLink">⌂ الرئيسية</a>
-
-    <details class="menu">
-      <summary>☰ الأقسام</summary>
-      <div class="menu-content">
-        <a href="#electrical" data-section="electrical">الأجهزة الكهربائية</a>
-        <a href="#household" data-section="household">الأدوات المنزلية</a>
-        <a href="#customer-service">خدمة العملاء</a>
-      </div>
-    </details>
+  <nav>
+    <a href="#" onclick="goHome(); return false;">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
   </nav>
+
+  <div class="search-area">
+    <input
+      type="search"
+      id="productSearch"
+      placeholder="ابحث عن منتج..."
+      autocomplete="off"
+    >
+    <div class="search-results" id="searchResults"></div>
+  </div>
 </header>
 
 <section class="hero" id="home">
   <div class="hero-picture">
-    <img src="images/hero.jpg" alt="الحطاب مول">
+    <img src="images/hero.jpg.jpeg" alt="الحطاب مول">
   </div>
 </section>
 
-<div id="categoriesHome">
+<section class="categories" id="categories">
   <h2 class="section-title">تسوق حسب القسم</h2>
 
-  <section class="categories">
-    <a class="category-card" href="#electrical" data-section="electrical">
+  <div class="category-container">
+
+    <div class="category-card" onclick="showCategory('electrical')">
       <img src="images/electrical.jpg" alt="الأجهزة الكهربائية">
-      <h2>⚡ الأجهزة الكهربائية</h2>
-    </a>
+      <h3>الأجهزة الكهربائية</h3>
+    </div>
 
-    <a class="category-card" href="#household" data-section="household">
+    <div class="category-card" onclick="showCategory('household')">
       <img src="images/household.jpg" alt="الأدوات المنزلية">
-      <h2>الأدوات المنزلية</h2>
-    </a>
-  </section>
-</div>
+      <h3>الأدوات المنزلية</h3>
+    </div>
 
-<section class="products-section hidden" id="electrical">
-  <button class="back-button" type="button">← الرجوع للأقسام</button>
-  <h2>الأجهزة الكهربائية</h2>
-  <p class="section-description">اكتشف منتجاتنا من الأجهزة الكهربائية</p>
-  <div class="products-grid" id="electricalProducts">
-    <div class="empty-message">جاري تحميل المنتجات...</div>
   </div>
 </section>
 
-<section class="products-section hidden" id="household">
-  <button class="back-button" type="button">← الرجوع للأقسام</button>
-  <h2>الأدوات المنزلية</h2>
-  <p class="section-description">اكتشف تشكيلتنا من الأدوات المنزلية</p>
-  <div class="products-grid" id="householdProducts">
-    <div class="empty-message">جاري تحميل المنتجات...</div>
-  </div>
+<section class="products-section" id="electrical">
+  <button class="back-button" onclick="goHome()">العودة للأقسام</button>
+  <h2 class="section-title">الأجهزة الكهربائية</h2>
+  <div class="products" id="electricalProducts"></div>
 </section>
 
-<section class="features" id="features">
-  <div class="feature">
-    <div class="symbol">♢</div>
-    <h3>جودة مضمونة</h3>
-    <p>منتجات عالية الجودة</p>
-  </div>
-
-  <div class="feature">
-    <div class="symbol">🎧</div>
-    <h3>خدمة العملاء</h3>
-    <p>نحن دائماً في خدمتك</p>
-  </div>
-
-  <div class="feature">
-    <div class="symbol">◇</div>
-    <h3>تسوق بكل ثقة</h3>
-    <p>لأن راحتك تهمنا</p>
-  </div>
+<section class="products-section" id="household">
+  <button class="back-button" onclick="goHome()">العودة للأقسام</button>
+  <h2 class="section-title">الأدوات المنزلية</h2>
+  <div class="products" id="householdProducts"></div>
 </section>
 
-<section class="customer-service" id="customer-service">
-  <h2>خدمة العملاء</h2>
-  <p>يسعدنا الرد على استفساراتك ومساعدتك.</p>
-</section>
-
-<footer>جميع الحقوق محفوظة ©️ الحطاب مول 2026</footer>
+<footer>
+  <p>ELHATTAB MALL - الحطاب مول</p>
+  <p>جميع الحقوق محفوظة</p>
+</footer>
 
 <script>
-
-// مهم: ضع هنا نفس رابط Web App القديم الموجود عندك في GitHub
+// ضع هنا رابط Google Apps Script الحالي كما هو وينتهي بـ /exec
 const API_URL = "https://script.google.com/macros/s/AKfycbywXkLNu_ivIbs2j54VbJvED_LFFNmioHOg_VmBw6yqYWOzkcQVud7newnnfDbv7BtOHQ/exec";
 
-const electricalBox = document.getElementById("electricalProducts");
-const householdBox = document.getElementById("householdProducts");
-const searchInput = document.getElementById("productSearch");
+let allProducts = [];
 
-const categoriesHome = document.getElementById("categoriesHome");
-const electricalSection = document.getElementById("electrical");
-const householdSection = document.getElementById("household");
-
-function showHome() {
-  categoriesHome.classList.remove("hidden");
-  electricalSection.classList.add("hidden");
-  householdSection.classList.add("hidden");
-  searchInput.value = "";
-  document.getElementById("home").scrollIntoView();
-}
-
-function showSection(sectionName) {
-  categoriesHome.classList.add("hidden");
-  electricalSection.classList.add("hidden");
-  householdSection.classList.add("hidden");
-
-  searchInput.value = "";
-
-  if (sectionName === "electrical") {
-    electricalSection.classList.remove("hidden");
-    electricalSection.scrollIntoView();
-  }
-
-  if (sectionName === "household") {
-    householdSection.classList.remove("hidden");
-    householdSection.scrollIntoView();
-  }
-}
-
-document.querySelectorAll("[data-section]").forEach(link => {
-  link.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    showSection(this.dataset.section);
-
-    document.querySelector(".menu").removeAttribute("open");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
   });
-});
-
-document.querySelectorAll(".back-button").forEach(button => {
-  button.addEventListener("click", showHome);
-});
-
-document.getElementById("homeLink").addEventListener("click", function(event) {
-  event.preventDefault();
-  showHome();
-});
-
-function getImageUrl(url) {
-  if (!url) return "";
-
-  const driveMatch = url.match(/[?&]id=([^&]+)/);
-
-  if (url.includes("drive.google.com") && driveMatch) {
-    return "https://drive.google.com/thumbnail?id=" +
-      driveMatch[1] + "&sz=w1000";
-  }
-
-  return url;
 }
 
-function createProductCard(product) {
-  const card = document.createElement("div");
-  card.className = "product-card";
+function getCategory(product) {
+  const category = String(product.category || "").trim();
 
-  if (product.image_url) {
-    const image = document.createElement("img");
-    image.src = getImageUrl(product.image_url);
-    image.alt = product.name || "صورة المنتج";
-    image.loading = "lazy";
-
-    image.onerror = function() {
-      this.alt = "تعذر تحميل صورة المنتج";
-    };
-
-    card.appendChild(image);
+  if (category.includes("كهرب")) {
+    return "electrical";
   }
 
-  const name = document.createElement("h3");
-  name.textContent = product.name || "منتج";
-  card.appendChild(name);
+  if (category.includes("منزل") || category.includes("أدوات")) {
+    return "household";
+  }
 
-  const price = document.createElement("div");
-  price.className = "price";
-  price.textContent =
-    Number(product.price || 0).toLocaleString("ar-EG") + " جنيه";
-  card.appendChild(price);
-
-  const description = document.createElement("p");
-  description.className = "description";
-  description.textContent = product.description || "";
-  card.appendChild(description);
-
-  return card;
+  return "household";
 }
 
-function updateSearch() {
-  const searchValue = searchInput.value.trim().toLowerCase();
+function goHome() {
+  document.getElementById("electrical").style.display = "none";
+  document.getElementById("household").style.display = "none";
+  document.getElementById("categories").style.display = "block";
+  document.getElementById("home").style.display = "block";
 
-  if (searchValue) {
-    categoriesHome.classList.add("hidden");
-    electricalSection.classList.remove("hidden");
-    householdSection.classList.remove("hidden");
-  } else {
-    categoriesHome.classList.remove("hidden");
-    electricalSection.classList.add("hidden");
-    householdSection.classList.add("hidden");
-  }
+  document.getElementById("searchResults").style.display = "none";
+  document.getElementById("productSearch").value = "";
 
-  let totalMatches = 0;
-
-  [electricalBox, householdBox].forEach(box => {
-    const cards = box.querySelectorAll(".product-card");
-    let matches = 0;
-
-    cards.forEach(card => {
-      const matched = card.textContent.toLowerCase().includes(searchValue);
-      card.style.display = matched ? "" : "none";
-
-      if (matched) matches++;
-    });
-
-    let message = box.querySelector(".search-empty");
-
-    if (!message) {
-      message = document.createElement("div");
-      message.className = "empty-message search-empty";
-      message.textContent = "لا توجد منتجات مطابقة للبحث.";
-      box.appendChild(message);
-    }
-
-    message.style.display =
-      searchValue && matches === 0 ? "" : "none";
-
-    totalMatches += matches;
-  });
-
-  if (searchValue && totalMatches === 0) {
-    // تظهر رسالة عدم وجود نتائج داخل كل قسم.
-  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-searchInput.addEventListener("input", updateSearch);
+function showCategory(category, selectedProductId = null) {
+  document.getElementById("categories").style.display = "none";
+  document.getElementById("home").style.display = "none";
 
-let isLoadingProducts = false;
+  document.getElementById("electrical").style.display =
+    category === "electrical" ? "block" : "none";
+
+  document.getElementById("household").style.display =
+    category === "household" ? "block" : "none";
+
+  document.getElementById("searchResults").style.display = "none";
+
+  renderProducts(category, selectedProductId);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderProducts(category, selectedProductId = null) {
+  const containerId =
+    category === "electrical" ? "electricalProducts" : "householdProducts";
+
+  const container = document.getElementById(containerId);
+
+  let products = allProducts.filter(product =>
+    getCategory(product) === category
+  );
+
+  if (selectedProductId !== null) {
+    products = products.filter(product =>
+      String(product.id) === String(selectedProductId)
+    );
+  }
+
+  if (products.length === 0) {
+    container.innerHTML =
+      '<p class="empty-message">لا توجد منتجات في هذا القسم حاليًا.</p>';
+    return;
+  }
+
+  container.innerHTML = products.map(product => {
+    const name = escapeHTML(product.name);
+    const price = escapeHTML(product.price);
+    const description = escapeHTML(product.description);
+    const image = escapeHTML(product.image_url);
+
+    return `
+      <div class="product-card">
+        <img src="${image}" alt="${name}" loading="lazy"
+             onerror="this.style.display='none'">
+        <h3>${name}</h3>
+        <p class="product-price">${price} جنيه</p>
+        <p class="product-description">${description}</p>
+      </div>
+    `;
+  }).join("");
+}
 
 async function loadProducts() {
-  if (isLoadingProducts) return;
-
-  isLoadingProducts = true;
-
   try {
+    if (API_URL === "PASTE_YOUR_EXISTING_EXEC_URL_HERE") {
+      console.error("يجب وضع رابط Google Apps Script في API_URL");
+      return;
+    }
+
     const response = await fetch(API_URL);
 
     if (!response.ok) {
-      throw new Error("تعذر تحميل المنتجات");
+      throw new Error("فشل الاتصال بمصدر المنتجات");
     }
 
-    const products = await response.json();
+    const result = await response.json();
 
-    electricalBox.innerHTML = "";
-    householdBox.innerHTML = "";
+    allProducts = Array.isArray(result)
+      ? result
+      : (result.data || result.products || []);
 
-    products.forEach(product => {
-      const category = String(product.category || "");
+    renderProducts("electrical");
+    renderProducts("household");
 
-      if (category.includes("كهرب")) {
-        electricalBox.appendChild(createProductCard(product));
-      } else {
-        householdBox.appendChild(createProductCard(product));
-      }
-    });
-
-    if (electricalBox.children.length === 0) {
-      electricalBox.innerHTML =
-        '<div class="empty-message">لا توجد منتجات حالياً في هذا القسم.</div>';
+    // تحديث نتائج البحث إذا كان المستخدم يكتب
+    const searchValue = document.getElementById("productSearch").value.trim();
+    if (searchValue) {
+      updateSearch(searchValue);
     }
-
-    if (householdBox.children.length === 0) {
-      householdBox.innerHTML =
-        '<div class="empty-message">لا توجد منتجات حالياً في هذا القسم.</div>';
-    }
-
-    updateSearch();
 
   } catch (error) {
-    console.error("خطأ تحميل المنتجات:", error);
-
-    electricalBox.innerHTML =
-      '<div class="empty-message">تعذر تحميل المنتجات. حاول تحديث الصفحة.</div>';
-
-    householdBox.innerHTML =
-      '<div class="empty-message">تعذر تحميل المنتجات. حاول تحديث الصفحة.</div>';
-
-  } finally {
-    isLoadingProducts = false;
+    console.error("حدث خطأ أثناء تحميل المنتجات:", error);
   }
 }
+
+function updateSearch(value) {
+  const resultsBox = document.getElementById("searchResults");
+  const search = value.trim().toLowerCase();
+
+  if (!search) {
+    resultsBox.style.display = "none";
+    resultsBox.innerHTML = "";
+    return;
+  }
+
+  const results = allProducts.filter(product => {
+    const name = String(product.name || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+
+    return name.includes(search) || description.includes(search);
+  });
+
+  resultsBox.style.display = "block";
+
+  if (results.length === 0) {
+    resultsBox.innerHTML =
+      '<p class="empty-message">لا توجد منتجات مطابقة للبحث.</p>';
+    return;
+  }
+
+  resultsBox.innerHTML = results.map((product, index) => `
+    <div class="search-result" data-index="${index}">
+      <img src="${escapeHTML(product.image_url)}"
+           alt="${escapeHTML(product.name)}"
+           onerror="this.style.display='none'">
+      <div class="search-result-info">
+        <strong>${escapeHTML(product.name)}</strong>
+        <span>${escapeHTML(product.price)} جنيه</span>
+      </div>
+    </div>
+  `).join("");
+
+  resultsBox.querySelectorAll(".search-result").forEach((item, index) => {
+    item.addEventListener("click", () => {
+      const product = results[index];
+      showCategory(getCategory(product), product.id);
+    });
+  });
+}
+
+document.getElementById("productSearch").addEventListener("input", function() {
+  updateSearch(this.value);
+});
+
+document.addEventListener("click", function(event) {
+  const searchArea = document.querySelector(".search-area");
+
+  if (!searchArea.contains(event.target)) {
+    document.getElementById("searchResults").style.display = "none";
+  }
+});
 
 // تحميل المنتجات عند فتح الموقع
 loadProducts();
 
-// تحديث المنتجات تلقائياً كل 60 ثانية
+// تحديث تلقائي كل دقيقة
 setInterval(loadProducts, 60000);
-
 </script>
 
 </body>
